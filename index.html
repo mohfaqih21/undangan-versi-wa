@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Undangan Digital - Tampilan Chat WA</title>
+  <style>
+    :root{
+      --bg: #e9edef;
+      --wa-green:#25D366;
+      --bubble-me:#DCF8C6;
+      --bubble-you:white;
+      --text:#202124;
+      --muted:#6b6f76;
+      --card-bg:#ffffff;
+      font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    }
+    html,body{
+      height:100%;
+      margin:0;
+      background:linear-gradient(180deg, #f0f3f6 0%, var(--bg) 100%);
+      -webkit-font-smoothing:antialiased;
+    }
+    .app{
+      width:100%;
+      max-width:420px;
+      margin:18px auto;
+      box-shadow:0 8px 30px rgba(11,22,39,0.12);
+      border-radius:12px;
+      overflow:hidden;
+      background:var(--card-bg);
+      display:flex;
+      flex-direction:column;
+      height:86vh;
+      min-height:520px;
+    }
+    /* Header */
+    .header{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      padding:12px 14px;
+      background:linear-gradient(90deg,#f8fafb,#f1f6f4);
+      border-bottom:1px solid rgba(0,0,0,0.05);
+    }
+    .avatar{
+      width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#b0d8c6,#8fd3c7);
+      display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:18px;
+      flex-shrink:0;
+    }
+    .header .meta{flex:1}
+    .name{font-weight:700;color:var(--text);}
+    .sub{font-size:12px;color:var(--muted);}
+    .header .actions{display:flex;gap:8px}
+    .btn{background:transparent;border:0;padding:8px;border-radius:8px;cursor:pointer}
+    .btn.primary{background:var(--wa-green);color:white;padding:8px 12px;font-weight:600}
+
+    /* Chat area */
+    .chat{
+      padding:16px;
+      overflow:auto;
+      flex:1;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      background-image: repeating-linear-gradient(180deg, rgba(0,0,0,0.01) 0 1px, transparent 1px 28px);
+    }
+    .time-sep{align-self:center;background:#eef3ee;padding:6px 10px;border-radius:20px;font-size:12px;color:var(--muted)}
+
+    .bubble{
+      max-width:78%;      
+      padding:10px 12px;
+      border-radius:12px;
+      line-height:1.35;
+      box-shadow:0 1px 0 rgba(0,0,0,0.04);
+    }
+    .you{align-self:flex-start;background:var(--bubble-you);border-top-left-radius:4px}
+    .me{align-self:flex-end;background:var(--bubble-me);border-top-right-radius:4px}
+    .small{font-size:13px;color:var(--muted);margin-top:6px}
+
+    .inv-card{display:block;border-radius:10px;padding:12px;background:linear-gradient(180deg,#fff 0%,#fbfffb 100%);box-shadow:0 4px 16px rgba(47,79,79,0.06);}
+    .inv-title{font-weight:700;margin:0 0 6px 0;color:var(--text)}
+    .inv-detail{font-size:14px;color:var(--muted);margin:0}
+    .rsvp-row{display:flex;gap:8px;margin-top:10px}
+    .rsvp{flex:1;padding:8px;border-radius:8px;border:1px solid rgba(0,0,0,0.06);background:white;cursor:pointer;text-align:center}
+    .rsvp.yes{background:var(--wa-green);color:white;border:0}
+
+    .img-placeholder{width:100%;height:140px;border-radius:8px;background:linear-gradient(90deg,#fce6f3,#e6f7f0);display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:700}
+
+    .footer{
+      padding:10px 12px;border-top:1px solid rgba(0,0,0,0.04);display:flex;gap:8px;align-items:center;background:linear-gradient(180deg,#fff,#fbfbfb);
+    }
+    .input{flex:1;background:#fff;border:1px solid rgba(0,0,0,0.06);padding:10px;border-radius:20px;font-size:14px}
+    .action{background:transparent;border:0;font-weight:700;color:var(--wa-green);cursor:pointer}
+
+    /* small screen adjustments */
+    @media (max-width:420px){
+      .app{height:92vh;margin:8px}
+    }
+  </style>
+</head>
+<body>
+  <div class="app" role="application">
+    <header class="header">
+      <div class="avatar" aria-hidden>F</div>
+      <div class="meta">
+        <div class="name">Fara &amp; Ridho</div>
+        <div class="sub">Undangan Pernikahan • Minggu, 12 Okt 2025</div>
+      </div>
+      <div class="actions">
+        <button class="btn" title="Bagikan" id="shareBtn">Share</button>
+        <button class="btn primary" id="rsvpQuick">Konfirmasi</button>
+      </div>
+    </header>
+
+    <main class="chat" id="chatArea">
+      <div class="time-sep">Undangan</div>
+
+      <div class="bubble you">
+        Assalamu'alaikum, kak. Kami mengundang kakak untuk hadir di acara pernikahan kami.
+        <div class="small">Kpd: Fara &amp; Ridho • 09:00 - 12:00</div>
+      </div>
+
+      <div class="bubble me inv-card">
+        <div class="inv-title">Resepsi Pernikahan</div>
+        <p class="inv-detail">Minggu, 12 Oktober 2025<br>Lokasi: Gedung Bina Insan, Jl. Kenangan No.45<br>Waktu: 09.00 WIB - Selesai</p>
+        <div style="height:8px"></div>
+        <div class="img-placeholder">Foto Pasangan (opsional)</div>
+        <div class="rsvp-row">
+          <div class="rsvp yes" id="rsvpYes">Hadir</div>
+          <div class="rsvp" id="rsvpMaybe">Mungkin</div>
+          <div class="rsvp" id="rsvpNo">Tidak Bisa</div>
+        </div>
+        <div class="small">Terima kasih atas konfirmasi kak. Doa terbaik untuk kita semua 🤍</div>
+      </div>
+
+      <div class="bubble you">
+        Doa kami: Semoga dimudahkan segala urusan dan menjadi keluarga yang sakinah, mawaddah, warahmah.
+      </div>
+
+      <div class="bubble me">
+        Terima kasih banyak atas undangannya, InsyaAllah saya usahakan hadir. Semoga acaranya berjalan lancar dan diberkahi.
+        <div class="small">20:15</div>
+      </div>
+
+      <div class="time-sep">Info Tambahan</div>
+
+      <div class="bubble you">
+        Catatan: Parkir terbatas. Mohon konfirmasi kehadiran ya.
+      </div>
+
+    </main>
+
+    <footer class="footer">
+      <input class="input" id="chatInput" placeholder="Tulis pesan... (contoh: Selamat ya! InsyaAllah hadir)">
+      <button class="action" id="sendBtn">Kirim</button>
+    </footer>
+  </div>
+
+  <script>
+    // Smooth scroll to bottom on load
+    const chat = document.getElementById('chatArea');
+    function scrollBottom(){ chat.scrollTo({top: chat.scrollHeight, behavior:'smooth'}); }
+    setTimeout(scrollBottom,150);
+
+    // RSVP handlers
+    const yes = document.getElementById('rsvpYes');
+    const maybe = document.getElementById('rsvpMaybe');
+    const no = document.getElementById('rsvpNo');
+
+    function showToast(text){
+      const t = document.createElement('div');
+      t.textContent = text;
+      Object.assign(t.style,{position:'fixed',left:'50%',transform:'translateX(-50%)',bottom:'28px',background:'#222',color:'#fff',padding:'10px 14px',borderRadius:'12px',zIndex:9999,opacity:0});
+      document.body.appendChild(t);
+      requestAnimationFrame(()=>{ t.style.transition='200ms'; t.style.opacity=1; });
+      setTimeout(()=>{ t.style.opacity=0; setTimeout(()=>t.remove(),220); },2000);
+    }
+
+    yes.addEventListener('click',()=>{ showToast('Terima kasih! Konfirmasi hadir terkirim.'); yes.classList.add('confirmed'); yes.textContent='Dikonfirmasi ✓'; });
+    maybe.addEventListener('click',()=>{ showToast('Terima kasih! Konfirmasi (mungkin) terkirim.'); maybe.textContent='Mungkin ✓'; });
+    no.addEventListener('click',()=>{ showToast('Terima kasih atas informasinya.'); no.textContent='Tidak Bisa ✓'; });
+
+    // Quick RSVP opens a small modal-like prompt (simple)
+    document.getElementById('rsvpQuick').addEventListener('click',()=>{
+      const choice = confirm('Konfirmasi hadir? Tekan OK untuk Hadir, Cancel untuk Tidak.');
+      if(choice){ yes.click(); } else { no.click(); }
+    });
+
+    // Sending message (adds bubble)
+    const input = document.getElementById('chatInput');
+    document.getElementById('sendBtn').addEventListener('click',sendMessage);
+    input.addEventListener('keydown',e=>{ if(e.key==='Enter') sendMessage(); });
+
+    function sendMessage(){
+      const v = input.value.trim();
+      if(!v) return;
+      const b = document.createElement('div'); b.className='bubble me';
+      b.innerHTML = ${escapeHtml(v)}<div class='small'>Sekarang</div>;
+      chat.appendChild(b);
+      input.value='';
+      scrollBottom();
+    }
+    function escapeHtml(s){ return s.replace(/[&<>\"]/g, c=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c])); }
+
+    // Share button: copy invite link / text
+    document.getElementById('shareBtn').addEventListener('click',async ()=>{
+      const text = Undangan pernikahan Fara & Ridho\nMinggu, 12 Oktober 2025 - Gedung Bina Insan\nKonfirmasi: klik tautan ini.;
+      try{
+        await navigator.clipboard.writeText(text);
+        showToast('Teks undangan disalin ke clipboard.');
+      }catch(e){ showToast('Gagal menyalin. Silakan salin manual.'); }
+    });
+
+    // Accessibility: focus input on load for quick typing
+    window.addEventListener('load',()=>{ setTimeout(()=>input.focus(),300); });
+  </script>
+</body>
+</html>
